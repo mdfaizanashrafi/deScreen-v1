@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>De-Screen — Put Your Phone Down. Meet Someone Real.</title>
+<link rel="icon" type="image/png" href="assets/deScreen-favicon.png">
+<link rel="shortcut icon" href="assets/deScreen-favicon.png">
+<link rel="apple-touch-icon" href="assets/deScreen-favicon.png">
 <meta name="description" content="De-Screen is India's platform for meaningful real-world human connections. Meet verified individuals for coffee, chai, walks, conversations, and shared experiences. Coming soon across India.">
 <meta name="keywords" content="De-Screen, real world connections, meet people, offline connections, India, community, coffee meetups, chai conversations, human connection, digital wellness">
 <meta name="author" content="De-Screen">
@@ -28,7 +31,7 @@
 <meta name="twitter:image" content="https://de-screen.com/twitter-image.jpg">
 
 <!-- JSON-LD Structured Data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"De-Screen","url":"https://de-screen.com","logo":"https://de-screen.com/logo.png","description":"India's platform for meaningful real-world human connections","sameAs":["https://instagram.com/descreen","https://linkedin.com/company/descreen"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"De-Screen","url":"https://de-screen.com","logo":"https://de-screen.com/assets/deScreen-favicon.png","description":"India's platform for meaningful real-world human connections","sameAs":["https://instagram.com/descreen","https://linkedin.com/company/descreen"]}</script>
 
 <!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -89,7 +92,13 @@ body { font-family: var(--font-body); color: var(--dark-charcoal); background: v
 .navbar.scrolled { padding: 0.75rem 0; background: rgba(255,245,247,0.9); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 2px 16px rgba(122,0,25,0.08); }
 .navbar-inner { display: flex; align-items: center; justify-content: space-between; max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
 .logo { display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; color: var(--deep-burgundy); text-decoration: none; }
-.logo-icon { width: 36px; height: 36px; background: linear-gradient(135deg, #7A0019, #A61E4D); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--white); box-shadow: 0 2px 8px rgba(122,0,25,0.15); }
+.logo-icon{
+    width:36px;
+    height:36px;
+    object-fit:contain;
+    border-radius:10px;
+    flex-shrink:0;
+}
 .nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
 .nav-links a { font-family: var(--font-heading); font-weight: 500; font-size: 0.9rem; color: var(--medium-gray); text-decoration: none; transition: color 0.2s; position: relative; }
 .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, #D6336C, #FF6B6B); border-radius: var(--radius-full); transition: width 0.3s; }
@@ -131,7 +140,13 @@ body { font-family: var(--font-body); color: var(--dark-charcoal); background: v
 .phone-notch { width: 120px; height: 24px; background: var(--dark-charcoal); border-radius: 0 0 16px 16px; margin: 0 auto; position: relative; z-index: 2; }
 .phone-content { flex: 1; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; overflow: hidden; }
 .phone-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
-.phone-logo { width: 28px; height: 28px; background: linear-gradient(135deg, #7A0019, #A61E4D); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--white); }
+.phone-logo{
+    width:28px;
+    height:28px;
+    object-fit:contain;
+    border-radius:8px;
+    flex-shrink:0;
+}
 .phone-title { font-family: var(--font-heading); font-weight: 700; font-size: 0.9rem; color: var(--dark-charcoal); }
 .phone-card { background: var(--warm-ivory); border-radius: 16px; padding: 0.75rem; display: flex; align-items: center; gap: 0.75rem; }
 .phone-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #D6336C, #F06595); display: flex; align-items: center; justify-content: center; color: var(--white); font-family: var(--font-heading); font-weight: 700; font-size: 0.85rem; flex-shrink: 0; }
@@ -351,9 +366,11 @@ body { font-family: var(--font-body); color: var(--dark-charcoal); background: v
 <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
   <div class="navbar-inner">
     <a href="#" class="logo" aria-label="De-Screen Home">
-      <div class="logo-icon" aria-hidden="true">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-      </div>
+      <img
+        src="assets/deScreen-favicon.png"
+        alt="De-Screen Logo"
+        class="logo-icon"
+      />
       <span>De-Screen</span>
     </a>
     <ul class="nav-links" role="menubar">
@@ -432,9 +449,11 @@ body { font-family: var(--font-body); color: var(--dark-charcoal); background: v
           <div class="phone-notch"></div>
           <div class="phone-content">
             <div class="phone-header">
-              <div class="phone-logo">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-              </div>
+              <img
+                src="assets/deScreen-favicon.png"
+                alt="De-Screen"
+                class="phone-logo"
+              />
               <span class="phone-title">De-Screen</span>
             </div>
             <div class="phone-card">
@@ -824,9 +843,11 @@ body { font-family: var(--font-body); color: var(--dark-charcoal); background: v
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="#" class="footer-logo">
-          <div class="logo-icon" style="width: 36px; height: 36px;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          </div>
+          <img
+            src="assets/deScreen-favicon.png"
+            alt="De-Screen Logo"
+            class="logo-icon"
+          />
           <span>De-Screen</span>
         </a>
         <p class="footer-tagline">India's platform for meaningful real-world human connections. Put your phone down. Meet someone real.</p>
