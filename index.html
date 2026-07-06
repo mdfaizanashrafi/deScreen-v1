@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De-Screen — Put Your Phone Down. Meet Someone Real.</title>
+<meta name="description" content="De-Screen is India's platform for meaningful real-world human connections. Meet verified individuals for coffee, chai, walks, conversations, and shared experiences. Coming soon across India.">
+<meta name="keywords" content="De-Screen, real world connections, meet people, offline connections, India, community, coffee meetups, chai conversations, human connection, digital wellness">
+<meta name="author" content="De-Screen">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#7A0019">
+<meta name="msapplication-TileColor" content="#7A0019">
+<link rel="canonical" href="https://de-screen.com">
+
+<!-- Open Graph -->
+<meta property="og:title" content="De-Screen — Put Your Phone Down. Meet Someone Real.">
+<meta property="og:description" content="India's platform for meaningful real-world human connections. Coming soon across India.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://de-screen.com">
+<meta property="og:image" content="https://de-screen.com/og-image.jpg">
+<meta property="og:site_name" content="De-Screen">
+<meta property="og:locale" content="en_IN">
+
+<!-- Twitter Cards -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="De-Screen — Put Your Phone Down. Meet Someone Real.">
+<meta name="twitter:description" content="India's platform for meaningful real-world human connections. Coming soon across India.">
+<meta name="twitter:image" content="https://de-screen.com/twitter-image.jpg">
+
+<!-- JSON-LD Structured Data -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"De-Screen","url":"https://de-screen.com","logo":"https://de-screen.com/logo.png","description":"India's platform for meaningful real-world human connections","sameAs":["https://instagram.com/descreen","https://linkedin.com/company/descreen"]}</script>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --deep-burgundy: #7A0019;
+  --rose-wine: #A61E4D;
+  --passion-pink: #D6336C;
+  --soft-rose: #F06595;
+  --coral: #FF6B6B;
+  --blush: #FFE3EC;
+  --warm-ivory: #FFF5F7;
+  --light-peach: #FFD8D8;
+  --white: #FFFFFF;
+  --dark-charcoal: #1A1A1A;
+  --medium-gray: #4A4A4A;
+  --font-display: 'Manrope', sans-serif;
+  --font-heading: 'Plus Jakarta Sans', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'Space Grotesk', monospace;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { font-family: var(--font-body); color: var(--dark-charcoal); background: var(--warm-ivory); overflow-x: hidden; line-height: 1.6; }
+::selection { background: var(--passion-pink); color: var(--white); }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--warm-ivory); }
+::-webkit-scrollbar-thumb { background: var(--rose-wine); border-radius: var(--radius-full); }
+
+/* ===== UTILITIES ===== */
+.container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; top: -40px; left: 0; background: var(--deep-burgundy); color: var(--white); padding: 8px; text-decoration: none; z-index: 10000; transition: top 0.3s; }
+.skip-link:focus { top: 0; }
+
+/* ===== BUTTONS ===== */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.875rem 2rem; font-family: var(--font-heading); font-weight: 600; font-size: 0.95rem; border-radius: var(--radius-full); border: none; cursor: pointer; transition: all 0.3s cubic-bezier(0.4,0,0.2,1); text-decoration: none; position: relative; overflow: hidden; }
+.btn-primary { background: linear-gradient(135deg, #7A0019, #A61E4D, #D6336C); color: var(--white); box-shadow: 0 8px 32px rgba(122,0,25,0.2); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 48px rgba(122,0,25,0.25), 0 0 30px rgba(214,51,108,0.15); }
+.btn-secondary { background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); color: var(--white); border: 1px solid rgba(255,255,255,0.3); }
+.btn-secondary:hover { background: rgba(255,255,255,0.25); transform: translateY(-2px); }
+.btn-large { padding: 1.125rem 2.5rem; font-size: 1.1rem; }
+
+/* ===== NAVIGATION ===== */
+.navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 1.25rem 0; transition: all 0.3s; }
+.navbar.scrolled { padding: 0.75rem 0; background: rgba(255,245,247,0.9); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 2px 16px rgba(122,0,25,0.08); }
+.navbar-inner { display: flex; align-items: center; justify-content: space-between; max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+.logo { display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; color: var(--deep-burgundy); text-decoration: none; }
+.logo-icon { width: 36px; height: 36px; background: linear-gradient(135deg, #7A0019, #A61E4D); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--white); box-shadow: 0 2px 8px rgba(122,0,25,0.15); }
+.nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+.nav-links a { font-family: var(--font-heading); font-weight: 500; font-size: 0.9rem; color: var(--medium-gray); text-decoration: none; transition: color 0.2s; position: relative; }
+.nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, #D6336C, #FF6B6B); border-radius: var(--radius-full); transition: width 0.3s; }
+.nav-links a:hover { color: var(--deep-burgundy); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta { display: flex; align-items: center; gap: 1.5rem; }
+.mobile-menu-btn { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; color: var(--deep-burgundy); }
+.mobile-menu { display: none; position: fixed; inset: 0; background: rgba(255,245,247,0.98); backdrop-filter: blur(20px); z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+.mobile-menu.active { opacity: 1; pointer-events: all; }
+.mobile-menu a { font-family: var(--font-heading); font-weight: 600; font-size: 1.5rem; color: var(--dark-charcoal); text-decoration: none; }
+.mobile-menu-close { position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; cursor: pointer; color: var(--deep-burgundy); }
+
+/* ===== HERO ===== */
+.hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 8rem 0 4rem; }
+.hero-bg { position: absolute; inset: 0; background: var(--warm-ivory); z-index: 0; }
+.hero-blob { position: absolute; border-radius: 50%; filter: blur(80px); z-index: 1; pointer-events: none; }
+.hero-blob-1 { width: 600px; height: 600px; background: var(--passion-pink); top: -10%; right: -10%; opacity: 0.5; animation: blob1 20s ease-in-out infinite, float1 8s ease-in-out infinite; }
+.hero-blob-2 { width: 500px; height: 500px; background: var(--coral); bottom: -15%; left: -10%; opacity: 0.4; animation: blob2 25s ease-in-out infinite, float2 10s ease-in-out infinite; }
+.hero-blob-3 { width: 400px; height: 400px; background: var(--soft-rose); top: 40%; left: 30%; opacity: 0.3; animation: blob3 18s ease-in-out infinite, float1 12s ease-in-out infinite; }
+.hero-grid-pattern { position: absolute; inset: 0; background-image: radial-gradient(circle at 1px 1px, rgba(122,0,25,0.05) 1px, transparent 0); background-size: 40px 40px; z-index: 1; pointer-events: none; }
+.hero-content { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 0 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+
+.hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: rgba(214,51,108,0.1); border: 1px solid rgba(214,51,108,0.2); border-radius: var(--radius-full); font-family: var(--font-heading); font-weight: 600; font-size: 0.85rem; color: var(--passion-pink); margin-bottom: 1.5rem; }
+.pulse-dot { width: 8px; height: 8px; background: var(--passion-pink); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+
+.hero-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.1; color: var(--dark-charcoal); margin-bottom: 1.5rem; }
+.hero-title .highlight { background: linear-gradient(135deg, #D6336C, #F06595, #FF6B6B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.hero-subtitle { font-family: var(--font-body); font-size: clamp(1rem, 1.5vw, 1.25rem); color: var(--medium-gray); line-height: 1.7; margin-bottom: 2.5rem; max-width: 540px; }
+.hero-cta-group { display: flex; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap; }
+.hero-stats { display: flex; gap: 3rem; }
+.hero-stat { text-align: left; }
+.hero-stat-number { font-family: var(--font-display); font-weight: 800; font-size: 2rem; color: var(--deep-burgundy); line-height: 1; }
+.hero-stat-label { font-family: var(--font-heading); font-size: 0.85rem; color: var(--medium-gray); margin-top: 0.25rem; }
+
+.hero-visual { position: relative; display: flex; align-items: center; justify-content: center; }
+.phone-mockup { position: relative; width: 280px; height: 560px; background: linear-gradient(135deg, #7A0019, #A61E4D, #D6336C); border-radius: 40px; padding: 8px; box-shadow: 0 24px 64px rgba(122,0,25,0.2), 0 0 60px rgba(214,51,108,0.2); transform: perspective(1000px) rotateY(-15deg) rotateX(5deg); transition: transform 0.5s; animation: floatPhone 6s ease-in-out infinite; }
+.phone-mockup:hover { transform: perspective(1000px) rotateY(-5deg) rotateX(2deg) scale(1.02); }
+.phone-screen { width: 100%; height: 100%; background: var(--white); border-radius: 32px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+.phone-notch { width: 120px; height: 24px; background: var(--dark-charcoal); border-radius: 0 0 16px 16px; margin: 0 auto; position: relative; z-index: 2; }
+.phone-content { flex: 1; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; overflow: hidden; }
+.phone-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+.phone-logo { width: 28px; height: 28px; background: linear-gradient(135deg, #7A0019, #A61E4D); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--white); }
+.phone-title { font-family: var(--font-heading); font-weight: 700; font-size: 0.9rem; color: var(--dark-charcoal); }
+.phone-card { background: var(--warm-ivory); border-radius: 16px; padding: 0.75rem; display: flex; align-items: center; gap: 0.75rem; }
+.phone-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #D6336C, #F06595); display: flex; align-items: center; justify-content: center; color: var(--white); font-family: var(--font-heading); font-weight: 700; font-size: 0.85rem; flex-shrink: 0; }
+.phone-card-info { flex: 1; min-width: 0; }
+.phone-card-name { font-family: var(--font-heading); font-weight: 600; font-size: 0.85rem; color: var(--dark-charcoal); }
+.phone-card-meta { font-size: 0.75rem; color: var(--medium-gray); }
+.phone-card-status { width: 8px; height: 8px; background: #4ADE80; border-radius: 50%; flex-shrink: 0; animation: pulse 2s ease-in-out infinite; }
+
+.floating-elements { position: absolute; inset: 0; pointer-events: none; }
+.floating-el { position: absolute; background: var(--white); border-radius: 16px; padding: 0.75rem; box-shadow: 0 8px 32px rgba(122,0,25,0.1); display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-heading); font-weight: 600; font-size: 0.85rem; color: var(--dark-charcoal); }
+.floating-el-1 { top: 10%; right: -20px; animation: float1 5s ease-in-out infinite; }
+.floating-el-2 { bottom: 20%; left: -30px; animation: float2 6s ease-in-out infinite; }
+.floating-el-3 { top: 50%; right: -40px; animation: float1 7s ease-in-out infinite; }
+.floating-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--white); }
+
+/* ===== SECTION HEADERS ===== */
+.section-header { text-align: center; max-width: 640px; margin: 0 auto 4rem; }
+.section-label { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: rgba(214,51,108,0.1); border: 1px solid rgba(214,51,108,0.15); border-radius: var(--radius-full); font-family: var(--font-heading); font-weight: 600; font-size: 0.8rem; color: var(--passion-pink); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem; }
+.section-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; color: var(--dark-charcoal); margin-bottom: 1rem; }
+.section-subtitle { font-family: var(--font-body); font-size: 1.1rem; color: var(--medium-gray); line-height: 1.7; }
+
+/* ===== WHY SECTION ===== */
+.why-section { padding: 6rem 0; position: relative; }
+.why-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--blush), transparent); }
+.why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.why-card { background: var(--white); border-radius: 24px; padding: 2rem; box-shadow: 0 2px 16px rgba(122,0,25,0.06); border: 1px solid rgba(214,51,108,0.06); transition: all 0.3s; position: relative; overflow: hidden; }
+.why-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #D6336C, #FF6B6B); transform: scaleX(0); transition: transform 0.3s; }
+.why-card:hover { transform: translateY(-8px); box-shadow: 0 16px 48px rgba(122,0,25,0.12); }
+.why-card:hover::before { transform: scaleX(1); }
+.why-icon { width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; font-size: 1.5rem; color: var(--white); }
+.why-icon-1 { background: linear-gradient(135deg, #7A0019, #A61E4D); }
+.why-icon-2 { background: linear-gradient(135deg, #A61E4D, #D6336C); }
+.why-icon-3 { background: linear-gradient(135deg, #D6336C, #F06595); }
+.why-icon-4 { background: linear-gradient(135deg, #F06595, #FF6B6B); }
+.why-card-title { font-family: var(--font-heading); font-weight: 700; font-size: 1.1rem; color: var(--dark-charcoal); margin-bottom: 0.5rem; }
+.why-card-text { font-family: var(--font-body); font-size: 0.9rem; color: var(--medium-gray); line-height: 1.6; }
+
+/* ===== ACTIVITIES ===== */
+.activities-section { padding: 6rem 0; background: linear-gradient(180deg, var(--white) 0%, var(--warm-ivory) 100%); position: relative; }
+.activities-section::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 800px; height: 800px; background: radial-gradient(circle, var(--blush) 0%, transparent 70%); opacity: 0.5; pointer-events: none; }
+.activities-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; position: relative; z-index: 1; }
+.activity-card { background: var(--white); border-radius: 24px; padding: 2rem; box-shadow: 0 2px 16px rgba(122,0,25,0.06); border: 1px solid rgba(214,51,108,0.06); transition: all 0.3s; cursor: pointer; position: relative; overflow: hidden; text-align: center; }
+.activity-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, #D6336C, #F06595, #FF6B6B); opacity: 0; transition: opacity 0.3s; z-index: 0; }
+.activity-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 16px 48px rgba(122,0,25,0.12); }
+.activity-card:hover::after { opacity: 0.05; }
+.activity-card > * { position: relative; z-index: 1; }
+.activity-icon { width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: var(--white); transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+.activity-card:hover .activity-icon { transform: scale(1.15) rotate(-5deg); }
+.activity-name { font-family: var(--font-heading); font-weight: 700; font-size: 1rem; color: var(--dark-charcoal); margin-bottom: 0.25rem; }
+.activity-desc { font-family: var(--font-body); font-size: 0.85rem; color: var(--medium-gray); }
+
+/* Activity icon colors */
+.ai-coffee { background: linear-gradient(135deg, #8B4513, #D2691E); }
+.ai-chai { background: linear-gradient(135deg, #D2691E, #CD853F); }
+.ai-walk { background: linear-gradient(135deg, #228B22, #32CD32); }
+.ai-museum { background: linear-gradient(135deg, #4B0082, #8A2BE2); }
+.ai-books { background: linear-gradient(135deg, #191970, #4169E1); }
+.ai-photo { background: linear-gradient(135deg, #FF6347, #FF8C00); }
+.ai-language { background: linear-gradient(135deg, #008B8B, #20B2AA); }
+.ai-network { background: linear-gradient(135deg, #483D8B, #6A5ACD); }
+.ai-weekend { background: linear-gradient(135deg, #FF1493, #FF69B4); }
+.ai-art { background: linear-gradient(135deg, #9932CC, #BA55D3); }
+.ai-community { background: linear-gradient(135deg, #7A0019, #A61E4D); }
+.ai-hobby { background: linear-gradient(135deg, #2E8B57, #3CB371); }
+
+/* ===== CITIES ===== */
+.cities-section { padding: 6rem 0; position: relative; }
+.cities-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.city-card { position: relative; border-radius: 24px; overflow: hidden; height: 200px; cursor: pointer; transition: all 0.3s; box-shadow: 0 2px 16px rgba(122,0,25,0.06); }
+.city-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 16px 48px rgba(122,0,25,0.12); }
+.city-bg { position: absolute; inset: 0; opacity: 0.9; transition: opacity 0.3s; }
+.city-card:hover .city-bg { opacity: 1; }
+.city-pattern { position: absolute; inset: 0; opacity: 0.1; background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 20px 20px; }
+.city-content { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem; z-index: 2; }
+.city-name { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; color: var(--white); margin-bottom: 0.25rem; }
+.city-state { font-family: var(--font-heading); font-size: 0.85rem; color: rgba(255,255,255,0.8); }
+.city-status { position: absolute; top: 1rem; right: 1rem; padding: 0.35rem 0.75rem; background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); border-radius: var(--radius-full); font-family: var(--font-heading); font-weight: 600; font-size: 0.75rem; color: var(--white); z-index: 2; }
+
+/* ===== WAITLIST ===== */
+.waitlist-section { padding: 6rem 0; position: relative; overflow: hidden; }
+.waitlist-bg { position: absolute; inset: 0; background: linear-gradient(135deg, #7A0019, #A61E4D, #D6336C); opacity: 0.95; }
+.waitlist-blob { position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.3; pointer-events: none; }
+.waitlist-blob-1 { width: 500px; height: 500px; background: var(--soft-rose); top: -20%; left: -10%; animation: blob1 20s ease-in-out infinite; }
+.waitlist-blob-2 { width: 400px; height: 400px; background: var(--coral); bottom: -20%; right: -10%; animation: blob2 25s ease-in-out infinite; }
+.waitlist-content { position: relative; z-index: 2; max-width: 600px; margin: 0 auto; text-align: center; }
+.waitlist-section .section-label { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.25); color: var(--white); }
+.waitlist-section .section-title { color: var(--white); }
+.waitlist-section .section-subtitle { color: rgba(255,255,255,0.85); }
+.waitlist-form { background: rgba(255,255,255,0.12); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.2); border-radius: 32px; padding: 3rem; box-shadow: 0 16px 64px rgba(0,0,0,0.15); margin-top: 3rem; }
+.form-group { margin-bottom: 1.5rem; text-align: left; }
+.form-label { display: block; font-family: var(--font-heading); font-weight: 600; font-size: 0.9rem; color: var(--white); margin-bottom: 0.5rem; }
+.form-input { width: 100%; padding: 1rem 1.25rem; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 16px; font-family: var(--font-body); font-size: 1rem; color: var(--white); transition: all 0.3s; outline: none; }
+.form-input::placeholder { color: rgba(255,255,255,0.5); }
+.form-input:focus { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.4); box-shadow: 0 0 0 3px rgba(255,255,255,0.1); }
+.form-input option { background: #7A0019; color: var(--white); }
+.waitlist-btn { width: 100%; padding: 1.25rem; background: var(--white); color: var(--deep-burgundy); font-family: var(--font-heading); font-weight: 700; font-size: 1.1rem; border: none; border-radius: 16px; cursor: pointer; transition: all 0.3s; box-shadow: 0 8px 32px rgba(0,0,0,0.15); }
+.waitlist-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 48px rgba(0,0,0,0.2); }
+.trust-badges { display: flex; justify-content: center; gap: 2rem; margin-top: 2rem; flex-wrap: wrap; }
+.trust-badge { display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-heading); font-size: 0.85rem; color: rgba(255,255,255,0.9); }
+.trust-badge svg { color: #4ADE80; }
+
+/* ===== FOOTER ===== */
+.footer { padding: 4rem 0 2rem; background: var(--dark-charcoal); color: var(--white); position: relative; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+.footer-brand { max-width: 300px; }
+.footer-logo { display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; color: var(--white); text-decoration: none; margin-bottom: 1rem; }
+.footer-tagline { font-family: var(--font-body); font-size: 0.95rem; color: rgba(255,255,255,0.7); line-height: 1.6; margin-bottom: 1rem; }
+.footer-social { display: flex; gap: 0.75rem; }
+.social-link { width: 40px; height: 40px; border-radius: var(--radius-full); background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: var(--white); text-decoration: none; transition: all 0.3s; }
+.social-link:hover { background: var(--passion-pink); transform: translateY(-3px); }
+.footer-column h4 { font-family: var(--font-heading); font-weight: 700; font-size: 1rem; color: var(--white); margin-bottom: 1rem; }
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 0.75rem; }
+.footer-links a { font-family: var(--font-body); font-size: 0.9rem; color: rgba(255,255,255,0.7); text-decoration: none; transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem; }
+.footer-links a:hover { color: var(--soft-rose); transform: translateX(4px); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.footer-copyright { font-family: var(--font-body); font-size: 0.85rem; color: rgba(255,255,255,0.5); }
+.footer-legal { display: flex; gap: 1.5rem; }
+.footer-legal a { font-family: var(--font-body); font-size: 0.85rem; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+.footer-legal a:hover { color: var(--soft-rose); }
+
+/* ===== ANIMATIONS ===== */
+@keyframes pulse { 0%,100% { opacity: 0.6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
+@keyframes blob1 { 0%,100% { border-radius: 60% 40% 30% 70%/60% 30% 70% 40%; } 25% { border-radius: 30% 60% 70% 40%/50% 60% 30% 60%; } 50% { border-radius: 50% 60% 30% 60%/30% 60% 70% 40%; } 75% { border-radius: 60% 40% 60% 30%/70% 30% 50% 60%; } }
+@keyframes blob2 { 0%,100% { border-radius: 40% 60% 70% 30%/40% 50% 60% 50%; } 25% { border-radius: 60% 40% 30% 70%/60% 30% 70% 40%; } 50% { border-radius: 30% 60% 50% 50%/50% 40% 60% 40%; } 75% { border-radius: 50% 50% 40% 60%/40% 60% 50% 50%; } }
+@keyframes blob3 { 0%,100% { border-radius: 50% 50% 40% 60%/40% 60% 50% 50%; } 25% { border-radius: 40% 60% 70% 30%/40% 50% 60% 50%; } 50% { border-radius: 60% 40% 30% 70%/60% 30% 70% 40%; } 75% { border-radius: 30% 60% 50% 50%/50% 40% 60% 40%; } }
+@keyframes float1 { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(2deg); } }
+@keyframes float2 { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(20px) rotate(-2deg); } }
+@keyframes floatPhone { 0%,100% { transform: perspective(1000px) rotateY(-15deg) rotateX(5deg) translateY(0); } 50% { transform: perspective(1000px) rotateY(-15deg) rotateX(5deg) translateY(-15px); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes blurIn { from { opacity: 0; filter: blur(10px); transform: scale(0.95); } to { opacity: 1; filter: blur(0); transform: scale(1); } }
+@keyframes slideInLeft { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes countUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+/* ===== REVEAL ANIMATIONS ===== */
+.reveal { opacity: 1; transform: translateY(0); transition: opacity 0.8s cubic-bezier(0.4,0,0.2,1), transform 0.8s cubic-bezier(0.4,0,0.2,1); }
+.reveal.hidden { opacity: 0; transform: translateY(30px); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ===== HERO ANIMATIONS ===== */
+.hero-badge { animation: fadeUp 0.6s ease-out 0.2s both; }
+.hero-title { animation: fadeUp 0.6s ease-out 0.4s both; }
+.hero-subtitle { animation: fadeUp 0.6s ease-out 0.6s both; }
+.hero-cta-group { animation: fadeUp 0.6s ease-out 0.8s both; }
+.hero-stats { animation: fadeUp 0.6s ease-out 1s both; }
+.hero-visual { animation: blurIn 1s ease-out 0.5s both; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .hero-content { grid-template-columns: 1fr; gap: 4rem; text-align: center; }
+  .hero-subtitle { margin-left: auto; margin-right: auto; }
+  .hero-cta-group { justify-content: center; }
+  .hero-stats { justify-content: center; }
+  .hero-stat { text-align: center; }
+  .hero-visual { order: -1; }
+  .phone-mockup { transform: perspective(1000px) rotateY(0deg) rotateX(0deg); }
+  .floating-elements { display: none; }
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
+  .activities-grid { grid-template-columns: repeat(3, 1fr); }
+  .cities-grid { grid-template-columns: repeat(3, 1fr); }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .mobile-menu-btn { display: block; }
+  .nav-cta .btn { display: none; }
+  .hero-title { font-size: 2.5rem; }
+  .hero-cta-group { flex-direction: column; align-items: center; }
+  .hero-stats { flex-direction: column; gap: 1.5rem; text-align: center; }
+  .phone-mockup { width: 240px; height: 480px; }
+  .why-grid { grid-template-columns: 1fr; }
+  .activities-grid { grid-template-columns: repeat(2, 1fr); }
+  .cities-grid { grid-template-columns: repeat(2, 1fr); }
+  .city-card { height: 160px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .trust-badges { flex-direction: column; gap: 1rem; align-items: center; }
+  .waitlist-form { padding: 1.5rem; }
+}
+
+@media (max-width: 480px) {
+  .hero-title { font-size: 2rem; }
+  .activities-grid { grid-template-columns: 1fr; }
+  .cities-grid { grid-template-columns: 1fr; }
+  .section-title { font-size: 1.75rem; }
+}
+
+/* ===== ACCESSIBILITY ===== */
+:focus-visible { outline: 2px solid var(--passion-pink); outline-offset: 2px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .reveal.hidden { opacity: 1; transform: none; }
+}
+
+@media (prefers-contrast: high) {
+  .why-card, .activity-card, .city-card { border: 2px solid var(--dark-charcoal); }
+  .btn-primary { border: 2px solid var(--white); }
+}
+
+/* ===== TOAST ===== */
+#toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--dark-charcoal); color: var(--white); padding: 1rem 2rem; border-radius: 16px; font-family: var(--font-heading); font-weight: 600; font-size: 0.95rem; box-shadow: 0 16px 48px rgba(0,0,0,0.2); z-index: 10000; opacity: 0; transition: all 0.4s cubic-bezier(0.4,0,0.2,1); display: flex; align-items: center; gap: 0.75rem; }
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="navbar-inner">
+    <a href="#" class="logo" aria-label="De-Screen Home">
+      <div class="logo-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <span>De-Screen</span>
+    </a>
+    <ul class="nav-links" role="menubar">
+      <li role="none"><a href="#about" role="menuitem">About</a></li>
+      <li role="none"><a href="#why" role="menuitem">Why De-Screen</a></li>
+      <li role="none"><a href="#waitlist" role="menuitem">Waitlist</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#waitlist" class="btn btn-primary">Join Waitlist</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Mobile menu" aria-modal="true">
+  <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">
+    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <a href="#about">About</a>
+  <a href="#why">Why De-Screen</a>
+  <a href="#waitlist">Waitlist</a>
+  <a href="#waitlist" class="btn btn-primary">Join Waitlist</a>
+</div>
+
+<!-- Main Content -->
+<main id="main-content">
+
+<!-- Hero Section -->
+<section class="hero" id="about" aria-label="Hero section">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-grid-pattern" aria-hidden="true"></div>
+  <div class="hero-blob hero-blob-1" aria-hidden="true"></div>
+  <div class="hero-blob hero-blob-2" aria-hidden="true"></div>
+  <div class="hero-blob hero-blob-3" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Coming Soon</span>
+      </div>
+      <h1 class="hero-title">Put Your Phone Down.<br><span class="highlight">Meet Someone Real.</span></h1>
+      <p class="hero-subtitle">In a world of endless scrolling and digital isolation, De-Screen helps you rediscover the joy of genuine human connection. Meet verified individuals for coffee, chai, walks, conversations, and shared experiences across India.</p>
+      <div class="hero-cta-group">
+        <a href="#waitlist" class="btn btn-primary btn-large">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          Join the Waitlist
+        </a>
+        <a href="#why" class="btn btn-secondary btn-large">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          Learn More
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-number" data-count="12000">0</div>
+          <div class="hero-stat-label">Early Signups</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number" data-count="12">0</div>
+          <div class="hero-stat-label">Cities</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number" data-count="50">0</div>
+          <div class="hero-stat-label">Activities</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="phone-mockup">
+        <div class="phone-screen">
+          <div class="phone-notch"></div>
+          <div class="phone-content">
+            <div class="phone-header">
+              <div class="phone-logo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <span class="phone-title">De-Screen</span>
+            </div>
+            <div class="phone-card">
+              <div class="phone-avatar">AR</div>
+              <div class="phone-card-info">
+                <div class="phone-card-name">Ananya R.</div>
+                <div class="phone-card-meta">Coffee &bull; Bengaluru</div>
+              </div>
+              <div class="phone-card-status"></div>
+            </div>
+            <div class="phone-card">
+              <div class="phone-avatar">VK</div>
+              <div class="phone-card-info">
+                <div class="phone-card-name">Vikram K.</div>
+                <div class="phone-card-meta">Museum Walk &bull; Mumbai</div>
+              </div>
+              <div class="phone-card-status"></div>
+            </div>
+            <div class="phone-card">
+              <div class="phone-avatar">SP</div>
+              <div class="phone-card-info">
+                <div class="phone-card-name">Sarah P.</div>
+                <div class="phone-card-meta">Bookstore &bull; Delhi</div>
+              </div>
+              <div class="phone-card-status"></div>
+            </div>
+            <div class="phone-card">
+              <div class="phone-avatar">RM</div>
+              <div class="phone-card-info">
+                <div class="phone-card-name">Rahul M.</div>
+                <div class="phone-card-meta">Language Exchange &bull; Pune</div>
+              </div>
+              <div class="phone-card-status"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="floating-elements">
+        <div class="floating-el floating-el-1">
+          <div class="floating-icon" style="background: linear-gradient(135deg, #8B4513, #D2691E);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+          </div>
+          <span>Coffee Meet</span>
+        </div>
+        <div class="floating-el floating-el-2">
+          <div class="floating-icon" style="background: linear-gradient(135deg, #228B22, #32CD32);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 11 3.8 11 8c0 1.25-.5 2-1 3.5L9 14"/><path d="M8 19c-2.27 1.46-3 2.5-3 4.5"/><path d="M12 19c-2.27 1.46-3 2.5-3 4.5"/><path d="M16 19c-2.27 1.46-3 2.5-3 4.5"/><path d="M20 19c-2.27 1.46-3 2.5-3 4.5"/></svg>
+          </div>
+          <span>City Walk</span>
+        </div>
+        <div class="floating-el floating-el-3">
+          <div class="floating-icon" style="background: linear-gradient(135deg, #D6336C, #F06595);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          </div>
+          <span>Deep Chat</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why De-Screen Section -->
+<section class="why-section" id="why" aria-labelledby="why-heading">
+  <div class="container">
+    <div class="section-header reveal hidden">
+      <div class="section-label">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        Why De-Screen
+      </div>
+      <h2 class="section-title" id="why-heading">Rediscover Human Connection</h2>
+      <p class="section-subtitle">We believe the best conversations happen offline. De-Screen is designed to help you build meaningful relationships in the real world.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card reveal hidden reveal-delay-1">
+        <div class="why-icon why-icon-1">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+        </div>
+        <h3 class="why-card-title">Beat Digital Isolation</h3>
+        <p class="why-card-text">Break free from endless scrolling. Connect with real people who share your interests and values in your city.</p>
+      </div>
+
+      <div class="why-card reveal hidden reveal-delay-2">
+        <div class="why-icon why-icon-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3 class="why-card-title">Meaningful Conversations</h3>
+        <p class="why-card-text">Go beyond small talk. Our platform fosters deep, authentic conversations that leave you feeling understood and connected.</p>
+      </div>
+
+      <div class="why-card reveal hidden reveal-delay-3">
+        <div class="why-icon why-icon-3">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 class="why-card-title">Build Community</h3>
+        <p class="why-card-text">Join a growing community of people who value real-world interactions. Find your tribe, one meetup at a time.</p>
+      </div>
+
+      <div class="why-card reveal hidden reveal-delay-4">
+        <div class="why-icon why-icon-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3 class="why-card-title">Offline Experiences</h3>
+        <p class="why-card-text">From coffee shops to museums, bookstores to parks &mdash; discover experiences that bring people together naturally.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Activities Section -->
+<section class="activities-section" id="activities" aria-labelledby="activities-heading">
+  <div class="container">
+    <div class="section-header reveal hidden">
+      <div class="section-label">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+        Things You Can Do Together
+      </div>
+      <h2 class="section-title" id="activities-heading">Shared Experiences, Real Memories</h2>
+      <p class="section-subtitle">From a simple cup of chai to exploring art galleries &mdash; find people who want to do the same things you do.</p>
+    </div>
+
+    <div class="activities-grid">
+      <div class="activity-card reveal hidden reveal-delay-1">
+        <div class="activity-icon ai-coffee">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+        </div>
+        <h3 class="activity-name">Coffee</h3>
+        <p class="activity-desc">Morning brews and conversations</p>
+      </div>
+
+      <div class="activity-card reveal hidden reveal-delay-2">
+        <div class="activity-icon ai-chai">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+        </div>
+        <h3 class="activity-name">Chai</h3>
+        <p class="activity-desc">Tapri talks and stories</p>
+      </div>
+
+      <div class="activity-card reveal hidden reveal-delay-3">
+        <div class="activity-icon ai-walk">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 11 3.8 11 8c0 1.25-.5 2-1 3.5L9 14"/><path d="M8 19c-2.27 1.46-3 2.5-3 4.5"/><path d="M12 19c-2.27 1.46-3 2.5-3 4.5"/><path d="M16 19c-2.27 1.46-3 2.5-3 4.5"/><path d="M20 19c-2.27 1.46-3 2.5-3 4.5"/></svg>
+        </div>
+        <h3 class="activity-name">Walking</h3>
+        <p class="activity-desc">City strolls and nature walks</p>
+      </div>
+
+      <div class="activity-card reveal hidden reveal-delay-4">
+        <div class="activity-icon ai-museum">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4 8 4v14"/><path d="M9 21v-6h6v6"/></svg>
+        </div>
+        <h3 class="activity-name">Museums</h3>
+        <p class="activity-desc">Art, history and culture</p>
+      </div>
+
+      <div class="activity-card reveal hidden reveal-delay-1">
+        <div class="activity-icon ai-books">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </div>
+        <h3 class="activity-name">Bookstores</h3>
+        <p class="activity-desc">Literary discoveries</p>
+      </div>
+
+      <div class="activity-card reveal hidden reveal-delay-2">
+        <div class="activity-icon ai-photo">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+        </div>
+        <h3 class="activity-name">Photography</h3>
+        <p class="activity-desc">Capture moments together</p>
+      </div>
+
+      <div class="activity-card reveal hidden reveal-delay-3">
+        <div class="activity-icon ai-language">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+        </div>
+        <h3 class="activity-name">Language Exchange</h3>
+        <p class="activity-desc">Learn and teach together</p>
+      </div>
+
+      <div class="activity-card reveal hidden reveal-delay-4">
+        <div class="activity-icon ai-network">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 2v8"/></svg>
+        </div>
+        <h3 class="activity-name">Networking</h3>
+        <p class="activity-desc">Professional connections</p>
+      </div>
+
+      <div class="activity-card reveal hidden reveal-delay-1">
+        <div class="activity-icon ai-weekend">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <h3 class="activity-name">Weekend Activities</h3>
+        <p class="activity-desc">Make weekends memorable</p>
+      </div>
+
+      <div class="activity-card reveal hidden reveal-delay-2">
+        <div class="activity-icon ai-art">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.01 17.461 2 12 2z"/></svg>
+        </div>
+        <h3 class="activity-name">Art</h3>
+        <p class="activity-desc">Galleries and workshops</p>
+      </div>
+
+      <div class="activity-card reveal hidden reveal-delay-3">
+        <div class="activity-icon ai-community">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        </div>
+        <h3 class="activity-name">Community Events</h3>
+        <p class="activity-desc">Group gatherings and meetups</p>
+      </div>
+
+      <div class="activity-card reveal hidden reveal-delay-4">
+        <div class="activity-icon ai-hobby">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="11" x2="10" y2="11"/><line x1="8" y1="9" x2="8" y2="13"/><line x1="15" y1="12" x2="15.01" y2="12"/><line x1="18" y1="10" x2="18.01" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258a4 4 0 0 0-3.995-3.742Z"/></svg>
+        </div>
+        <h3 class="activity-name">Shared Hobbies</h3>
+        <p class="activity-desc">Find your passion partners</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Cities Section -->
+<section class="cities-section" id="cities" aria-labelledby="cities-heading">
+  <div class="container">
+    <div class="section-header reveal hidden">
+      <div class="section-label">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        Built for India
+      </div>
+      <h2 class="section-title" id="cities-heading">Launching Across India</h2>
+      <p class="section-subtitle">From metro cities to cultural hubs &mdash; De-Screen is coming to a city near you. Join the waitlist for your city to get early access.</p>
+    </div>
+
+    <div class="cities-grid">
+      <div class="city-card reveal hidden reveal-delay-1">
+        <div class="city-bg" style="background: linear-gradient(135deg, #7A0019, #A61E4D);"></div>
+        <div class="city-pattern"></div>
+        <div class="city-content"><div class="city-name">Bengaluru</div><div class="city-state">Karnataka</div></div>
+        <span class="city-status">Launching First</span>
+      </div>
+      <div class="city-card reveal hidden reveal-delay-2">
+        <div class="city-bg" style="background: linear-gradient(135deg, #A61E4D, #D6336C);"></div>
+        <div class="city-pattern"></div>
+        <div class="city-content"><div class="city-name">Mumbai</div><div class="city-state">Maharashtra</div></div>
+        <span class="city-status">Coming Soon</span>
+      </div>
+      <div class="city-card reveal hidden reveal-delay-3">
+        <div class="city-bg" style="background: linear-gradient(135deg, #D6336C, #F06595);"></div>
+        <div class="city-pattern"></div>
+        <div class="city-content"><div class="city-name">Delhi NCR</div><div class="city-state">National Capital</div></div>
+        <span class="city-status">Coming Soon</span>
+      </div>
+      <div class="city-card reveal hidden reveal-delay-4">
+        <div class="city-bg" style="background: linear-gradient(135deg, #F06595, #FF6B6B);"></div>
+        <div class="city-pattern"></div>
+        <div class="city-content"><div class="city-name">Hyderabad</div><div class="city-state">Telangana</div></div>
+        <span class="city-status">Coming Soon</span>
+      </div>
+      <div class="city-card reveal hidden reveal-delay-1">
+        <div class="city-bg" style="background: linear-gradient(135deg, #FF6B6B, #F06595);"></div>
+        <div class="city-pattern"></div>
+        <div class="city-content"><div class="city-name">Pune</div><div class="city-state">Maharashtra</div></div>
+        <span class="city-status">Coming Soon</span>
+      </div>
+      <div class="city-card reveal hidden reveal-delay-2">
+        <div class="city-bg" style="background: linear-gradient(135deg, #F06595, #D6336C);"></div>
+        <div class="city-pattern"></div>
+        <div class="city-content"><div class="city-name">Ahmedabad</div><div class="city-state">Gujarat</div></div>
+        <span class="city-status">Coming Soon</span>
+      </div>
+      <div class="city-card reveal hidden reveal-delay-3">
+        <div class="city-bg" style="background: linear-gradient(135deg, #D6336C, #A61E4D);"></div>
+        <div class="city-pattern"></div>
+        <div class="city-content"><div class="city-name">Jaipur</div><div class="city-state">Rajasthan</div></div>
+        <span class="city-status">Coming Soon</span>
+      </div>
+      <div class="city-card reveal hidden reveal-delay-4">
+        <div class="city-bg" style="background: linear-gradient(135deg, #A61E4D, #7A0019);"></div>
+        <div class="city-pattern"></div>
+        <div class="city-content"><div class="city-name">Kolkata</div><div class="city-state">West Bengal</div></div>
+        <span class="city-status">Coming Soon</span>
+      </div>
+      <div class="city-card reveal hidden reveal-delay-1">
+        <div class="city-bg" style="background: linear-gradient(135deg, #7A0019, #D6336C);"></div>
+        <div class="city-pattern"></div>
+        <div class="city-content"><div class="city-name">Chennai</div><div class="city-state">Tamil Nadu</div></div>
+        <span class="city-status">Coming Soon</span>
+      </div>
+      <div class="city-card reveal hidden reveal-delay-2">
+        <div class="city-bg" style="background: linear-gradient(135deg, #D6336C, #FF6B6B);"></div>
+        <div class="city-pattern"></div>
+        <div class="city-content"><div class="city-name">Kochi</div><div class="city-state">Kerala</div></div>
+        <span class="city-status">Coming Soon</span>
+      </div>
+      <div class="city-card reveal hidden reveal-delay-3">
+        <div class="city-bg" style="background: linear-gradient(135deg, #FF6B6B, #F06595);"></div>
+        <div class="city-pattern"></div>
+        <div class="city-content"><div class="city-name">Chandigarh</div><div class="city-state">Punjab and Haryana</div></div>
+        <span class="city-status">Coming Soon</span>
+      </div>
+      <div class="city-card reveal hidden reveal-delay-4">
+        <div class="city-bg" style="background: linear-gradient(135deg, #F06595, #A61E4D);"></div>
+        <div class="city-pattern"></div>
+        <div class="city-content"><div class="city-name">Lucknow</div><div class="city-state">Uttar Pradesh</div></div>
+        <span class="city-status">Coming Soon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Waitlist Section -->
+<section class="waitlist-section" id="waitlist" aria-labelledby="waitlist-heading">
+  <div class="waitlist-bg" aria-hidden="true"></div>
+  <div class="waitlist-blob waitlist-blob-1" aria-hidden="true"></div>
+  <div class="waitlist-blob waitlist-blob-2" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="waitlist-content">
+      <div class="section-header reveal hidden">
+        <div class="section-label">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+          Join the Waitlist
+        </div>
+        <h2 class="section-title" id="waitlist-heading">Be the First to Experience Real Connection</h2>
+        <p class="section-subtitle">Join thousands of Indians who are ready to put their phones down and meet someone real. Get early access and exclusive launch updates.</p>
+      </div>
+
+      <form class="waitlist-form reveal hidden reveal-delay-2" id="waitlistForm" aria-label="Waitlist signup form">
+        <div class="form-group">
+          <label class="form-label" for="name">Your Name</label>
+          <input type="text" id="name" name="name" class="form-input" placeholder="Enter your full name" required aria-required="true">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="email">Email Address</label>
+          <input type="email" id="email" name="email" class="form-input" placeholder="you@example.com" required aria-required="true">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="city">Your City</label>
+          <select id="city" name="city" class="form-input" required aria-required="true">
+            <option value="" disabled selected>Select your city</option>
+            <option value="bengaluru">Bengaluru</option>
+            <option value="mumbai">Mumbai</option>
+            <option value="delhi">Delhi NCR</option>
+            <option value="hyderabad">Hyderabad</option>
+            <option value="pune">Pune</option>
+            <option value="ahmedabad">Ahmedabad</option>
+            <option value="jaipur">Jaipur</option>
+            <option value="kolkata">Kolkata</option>
+            <option value="chennai">Chennai</option>
+            <option value="kochi">Kochi</option>
+            <option value="chandigarh">Chandigarh</option>
+            <option value="lucknow">Lucknow</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <button type="submit" class="waitlist-btn" id="submitBtn">Join the Waitlist</button>
+      </form>
+
+      <div class="trust-badges reveal hidden reveal-delay-3">
+        <div class="trust-badge">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>No spam, ever</span>
+        </div>
+        <div class="trust-badge">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>Early access guaranteed</span>
+        </div>
+        <div class="trust-badge">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>Launch invites only</span>
+        </div>
+        <div class="trust-badge">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span>Product updates only</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="footer-logo">
+          <div class="logo-icon" style="width: 36px; height: 36px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <span>De-Screen</span>
+        </a>
+        <p class="footer-tagline">India's platform for meaningful real-world human connections. Put your phone down. Meet someone real.</p>
+        <div class="footer-social">
+          <a href="https://instagram.com/descreen" class="social-link" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://linkedin.com/company/descreen" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="https://twitter.com/descreen" class="social-link" aria-label="Twitter" target="_blank" rel="noopener noreferrer">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-column">
+        <h4>Product</h4>
+        <ul class="footer-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#why">Why De-Screen</a></li>
+          <li><a href="#activities">Activities</a></li>
+          <li><a href="#cities">Cities</a></li>
+          <li><a href="#waitlist">Waitlist</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Legal</h4>
+        <ul class="footer-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Community Guidelines</a></li>
+          <li><a href="#">Safety</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copyright">&copy; 2026 De-Screen. All rights reserved. Made with love in India.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast Notification -->
+<div id="toast" role="status" aria-live="polite">
+  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+  <span id="toastMessage">Welcome to the waitlist!</span>
+</div>
+
+<script>
+// ===== NAVBAR SCROLL =====
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', function() {
+  navbar.classList.toggle('scrolled', window.pageYOffset > 50);
+}, { passive: true });
+
+// ===== MOBILE MENU =====
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const mobileMenuClose = document.getElementById('mobileMenuClose');
+const mobileMenu = document.getElementById('mobileMenu');
+
+function toggleMenu(show) {
+  mobileMenu.classList.toggle('active', show);
+  mobileMenuBtn.setAttribute('aria-expanded', show);
+  document.body.style.overflow = show ? 'hidden' : '';
+}
+
+mobileMenuBtn.addEventListener('click', () => toggleMenu(true));
+mobileMenuClose.addEventListener('click', () => toggleMenu(false));
+mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => toggleMenu(false)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && mobileMenu.classList.contains('active')) toggleMenu(false); });
+
+// ===== INTERSECTION OBSERVER =====
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      entry.target.classList.remove('hidden');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ===== ANIMATED COUNTERS =====
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const target = parseInt(entry.target.dataset.count);
+      const duration = 2000;
+      const startTime = performance.now();
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        entry.target.textContent = Math.floor(target * easeOut).toLocaleString();
+        if (progress < 1) requestAnimationFrame(update);
+        else entry.target.textContent = target.toLocaleString();
+      }
+      requestAnimationFrame(update);
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.hero-stat-number').forEach(counter => counterObserver.observe(counter));
+
+// ===== SMOOTH SCROLL =====
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - 80, behavior: 'smooth' });
+  });
+});
+
+// ===== WAITLIST FORM =====
+const waitlistForm = document.getElementById('waitlistForm');
+const toast = document.getElementById('toast');
+const toastMessage = document.getElementById('toastMessage');
+
+function showToast(msg) {
+  toastMessage.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+}
+
+waitlistForm.addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  const originalText = btn.textContent;
+  btn.textContent = 'Joining...';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = originalText;
+    btn.disabled = false;
+    showToast('Welcome to the waitlist! We will be in touch soon.');
+    waitlistForm.reset();
+  }, 1500);
+});
+
+// ===== RIPPLE EFFECT =====
+document.querySelectorAll('.btn, .waitlist-btn').forEach(button => {
+  button.addEventListener('click', function(e) {
+    const rect = this.getBoundingClientRect();
+    const ripple = document.createElement('span');
+    const size = Math.max(rect.width, rect.height);
+    ripple.style.cssText = `position:absolute;width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px;background:rgba(255,255,255,0.3);border-radius:50%;transform:scale(0);animation:ripple 0.6s ease-out;pointer-events:none;`;
+    this.style.position = 'relative';
+    this.style.overflow = 'hidden';
+    this.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 600);
+  });
+});
+</script>
+</body>
+</html>
